@@ -58,7 +58,6 @@ public class RedBlackTree : MonoBehaviour
     {
         if (inputField.text != "")
         {
-            Debug.Log(inputField.text);
             int key = int.Parse(inputField.text);
             if (IsLeaf(TreeSearch(root, key)))
             {
@@ -66,6 +65,7 @@ public class RedBlackTree : MonoBehaviour
                 instance.Initialize(null, null, null, TreeColor.Black, key);
                 instance.name = key.ToString();
                 RBTreeInsert(instance);
+                AdjustDimensions();
             }
             else
             {
@@ -73,7 +73,21 @@ public class RedBlackTree : MonoBehaviour
             }
         }
     }
-
+    public void CreateNodeKey(int key)
+    {
+        if (IsLeaf(TreeSearch(root, key)))
+        {
+            Node instance = Instantiate(nodeInstance, transform);
+            instance.Initialize(null, null, null, TreeColor.Black, key);
+            instance.name = key.ToString();
+            RBTreeInsert(instance);
+            AdjustDimensions();
+        }
+        else
+        {
+            createFailed.SetTimer(failureDuration);
+        }
+    }
     public void ReadjustOffset()
     {
         foreach (Node node in activeNodes)
@@ -103,11 +117,6 @@ public class RedBlackTree : MonoBehaviour
     }
     public void SetLevels(Node n)
     {
-        //foreach (Node node in activeNodes)
-        //{
-        //    node.SetLevel();
-        //}
-        Debug.Log("Current Node: " + n.name);
         if (n.parent != null)
         {
             n.level = n.parent.level + 1;
@@ -230,7 +239,6 @@ public class RedBlackTree : MonoBehaviour
     }
     public Node RBInsertFixupA(Node z)
     {
-        Debug.Log("FIXUP A");
         while (z != root && z.parent.color == TreeColor.Red)
         {
             Node y = Sibling(z.parent);
@@ -247,7 +255,6 @@ public class RedBlackTree : MonoBehaviour
     }
     public Node RBInsertFixupB(Node z)
     {
-        Debug.Log("FIXUP B");
         Node x = z.parent;
         Node w = x.parent;
         if (z == x.right && x == w.left)
@@ -266,7 +273,6 @@ public class RedBlackTree : MonoBehaviour
     }
     public Node RBInsertFixupC(Node z)
     {
-        Debug.Log("FIXUP C");
         Node x = z.parent;
         Node w = x.parent;
         if (z == x.left && x == w.left)
@@ -372,7 +378,6 @@ public class RedBlackTree : MonoBehaviour
     }
     public void RBTransplant(Node u, Node v)
     {
-        Debug.Log(" U PARENT" + u.transform.parent + "V PARENT" + v.transform.parent);
         v.transform.parent = u.transform.parent;
         if (u.parent == null)
         {
@@ -442,6 +447,7 @@ public class RedBlackTree : MonoBehaviour
         ReadjustOffset();
         nodeToDelete = z;
         DeleteInactive();
+        AdjustDimensions();
     }
     public void RBDeleteFixUp(Node x)
     {
@@ -451,8 +457,10 @@ public class RedBlackTree : MonoBehaviour
             if (x == p.left)
             {
                 Node s = p.right;
+                Debug.Log("Sibling name: " + s.name);
                 if (s.color == TreeColor.Red)
                 {
+                    Debug.Log("Deletion case 1");
                     s.SetColor(TreeColor.Black);
                     p.SetColor(TreeColor.Red);
                     LeftRotate(p);
@@ -460,6 +468,7 @@ public class RedBlackTree : MonoBehaviour
                 }
                 if (s.left.color == TreeColor.Black && s.right.color == TreeColor.Black)
                 {
+                    Debug.Log("Deletion case 2");
                     s.SetColor(TreeColor.Red);
                     x = p;
                 }
@@ -467,11 +476,13 @@ public class RedBlackTree : MonoBehaviour
                 {
                     if (s.right.color == TreeColor.Black)
                     {
+                        Debug.Log("Deletion case 3");
                         s.left.SetColor(TreeColor.Black);
                         s.SetColor(TreeColor.Red);
                         RightRotate(s);
                         s = p.right;
                     }
+                    Debug.Log("Deletion case 4");
                     s.SetColor(p.color);
                     p.SetColor(TreeColor.Black);
                     s.right.SetColor(TreeColor.Black);
@@ -484,6 +495,7 @@ public class RedBlackTree : MonoBehaviour
                 Node s = p.left;
                 if (s.color == TreeColor.Red)
                 {
+                    Debug.Log("Deletion case 1");
                     s.SetColor(TreeColor.Black);
                     p.SetColor(TreeColor.Red);
                     RightRotate(p);
@@ -491,6 +503,7 @@ public class RedBlackTree : MonoBehaviour
                 }
                 if (s.left.color == TreeColor.Black && s.right.color == TreeColor.Black)
                 {
+                    Debug.Log("Deletion case 2");
                     s.SetColor(TreeColor.Red);
                     x = p;
                 }
@@ -498,11 +511,13 @@ public class RedBlackTree : MonoBehaviour
                 {
                     if (s.left.color == TreeColor.Black)
                     {
+                        Debug.Log("Deletion case 3");
                         s.right.SetColor(TreeColor.Black);
                         s.SetColor(TreeColor.Red);
                         LeftRotate(s);
                         s = p.left;
                     }
+                    Debug.Log("Deletion case 4");
                     s.SetColor(p.color);
                     p.SetColor(TreeColor.Black);
                     s.left.SetColor(TreeColor.Black);
@@ -567,7 +582,18 @@ public class RedBlackTree : MonoBehaviour
                 deleteFailed.SetTimer(failureDuration);
             }
         }
-
+    }
+    public void DeleteKey(int key)
+    {
+        Node n = TreeSearch(root, key);
+        if (!IsLeaf(n))
+        {
+            RBDelete(n);
+        }
+        else
+        {
+            deleteFailed.SetTimer(failureDuration);
+        }
     }
     public List<Node> InOrderTraversal(Node n)
     {
@@ -611,5 +637,36 @@ public class RedBlackTree : MonoBehaviour
             yield return new WaitForSeconds(timeBetweenTraversal);
         }
         traversing = false;
+    }
+    public void ClearTree()
+    {
+        if (root != null)
+        {
+            Destroy(root.gameObject);
+            root = null;
+            activeNodes.Clear();
+        }
+    }
+    public float LeftmostNode(Node n)
+    {
+        float x = n.transform.position.x;
+        if (n.left != null)
+        {
+            x = LeftmostNode(n.left);
+        }
+        return x;
+    }
+    public float RightmostNode(Node n)
+    {
+        float x = n.transform.position.x;
+        if (n.right != null)
+        {
+            x = RightmostNode(n.right);
+        }
+        return x;
+    }
+    public void AdjustDimensions()
+    {
+        GetComponent<RectTransform>().sizeDelta = new Vector2(RightmostNode(root) - LeftmostNode(root), maxLevel * yOffset * 1.25f);
     }
 }
