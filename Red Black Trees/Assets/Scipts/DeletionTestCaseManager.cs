@@ -20,7 +20,7 @@ public class DeletionTestCaseManager : MonoBehaviour
     [SerializeField] DeletionTestCase selectedTestCase;
     [SerializeField] RedBlackTree redBlackTree;
     [SerializeField] bool removing;
-    [Range(0.5f, 5f), SerializeField] float timeBetweenDeletion;
+    [Range(0.5f, 10f), SerializeField] float timeBetweenDeletion;
     [SerializeField] GameObject beginDeletionButton;
     [SerializeField] GameObject resetButton;
     [SerializeField] TextMeshProUGUI testCaseDescription;
@@ -35,7 +35,7 @@ public class DeletionTestCaseManager : MonoBehaviour
 
     void Update()
     {
-        timeBetweenDeletion = Mathf.Lerp(0.5f, 5f, speedSlider.value);
+        timeBetweenDeletion = Mathf.Lerp(0.5f, 10f, speedSlider.value);
         speedText.text = timeBetweenDeletion.ToString();
     }
     public void RunTest(int index)

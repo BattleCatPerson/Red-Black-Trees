@@ -8,4 +8,25 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Red Black Tree Scene.unity
     guid: e64b9691d993717499355508c5ba143f
+  - enabled: 1
+    path: Assets/Scenes/Menu.unity
+    guid: 9d689256c1c1e88479a88bf8f53e8a98
+  - enabled: 1
+    path: Assets/Scenes/Deletion Testing.unity
+    guid: b9babfea3f42e0b4e8a505d9e5d71936
+  - enabled: 1
+    path: Assets/Scenes/Insertion Testing.unity
+    guid: 5f0a80d53a4291340b39fc6133932b7e
+  - enabled: 1
+    path: Assets/Scenes/Integration Testing.unity
+    guid: b29b78bcdbc751b468a2093baaa039fb
+  - enabled: 1
+    path: Assets/Scenes/Search Testing.unity
+    guid: 98423db4cf71ebb41afde3b1f2cb33e4
+  - enabled: 1
+    path: Assets/Scenes/Traversal Testing.unity
+    guid: 16de33ba5fbca744bb7ca88d55d80de5
+  - enabled: 1
+    path: Assets/Scenes/Test Menu.unity
+    guid: 3ee17087c4ace094e89756dd98253778
   m_configObjects: {}

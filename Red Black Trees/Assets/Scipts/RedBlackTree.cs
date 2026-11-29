@@ -20,6 +20,7 @@ public class RedBlackTree : MonoBehaviour
     [SerializeField] TextMeshProUGUI traversalText;
     [SerializeField] float timeBetweenTraversal;
     [SerializeField] bool traversing;
+    public bool Traversing => traversing;
     [SerializeField] float xOffset;
     [SerializeField] float levelMultiplier;
     [SerializeField] float yOffset;
@@ -460,7 +461,6 @@ public class RedBlackTree : MonoBehaviour
                 Debug.Log("Sibling name: " + s.name);
                 if (s.color == TreeColor.Red)
                 {
-                    Debug.Log("Deletion case 1");
                     s.SetColor(TreeColor.Black);
                     p.SetColor(TreeColor.Red);
                     LeftRotate(p);
@@ -468,7 +468,6 @@ public class RedBlackTree : MonoBehaviour
                 }
                 if (s.left.color == TreeColor.Black && s.right.color == TreeColor.Black)
                 {
-                    Debug.Log("Deletion case 2");
                     s.SetColor(TreeColor.Red);
                     x = p;
                 }
@@ -476,13 +475,11 @@ public class RedBlackTree : MonoBehaviour
                 {
                     if (s.right.color == TreeColor.Black)
                     {
-                        Debug.Log("Deletion case 3");
                         s.left.SetColor(TreeColor.Black);
                         s.SetColor(TreeColor.Red);
                         RightRotate(s);
                         s = p.right;
                     }
-                    Debug.Log("Deletion case 4");
                     s.SetColor(p.color);
                     p.SetColor(TreeColor.Black);
                     s.right.SetColor(TreeColor.Black);
@@ -495,7 +492,6 @@ public class RedBlackTree : MonoBehaviour
                 Node s = p.left;
                 if (s.color == TreeColor.Red)
                 {
-                    Debug.Log("Deletion case 1");
                     s.SetColor(TreeColor.Black);
                     p.SetColor(TreeColor.Red);
                     RightRotate(p);
@@ -503,7 +499,6 @@ public class RedBlackTree : MonoBehaviour
                 }
                 if (s.left.color == TreeColor.Black && s.right.color == TreeColor.Black)
                 {
-                    Debug.Log("Deletion case 2");
                     s.SetColor(TreeColor.Red);
                     x = p;
                 }
@@ -511,13 +506,11 @@ public class RedBlackTree : MonoBehaviour
                 {
                     if (s.left.color == TreeColor.Black)
                     {
-                        Debug.Log("Deletion case 3");
                         s.right.SetColor(TreeColor.Black);
                         s.SetColor(TreeColor.Red);
                         LeftRotate(s);
                         s = p.left;
                     }
-                    Debug.Log("Deletion case 4");
                     s.SetColor(p.color);
                     p.SetColor(TreeColor.Black);
                     s.left.SetColor(TreeColor.Black);
@@ -565,6 +558,18 @@ public class RedBlackTree : MonoBehaviour
             {
                 searchFailed.SetTimer(failureDuration);
             }
+        }
+    }
+    public void SearchKey(int key)
+    {
+        Node n = TreeSearch(root, key);
+        if (!IsLeaf(n))
+        {
+            n.Highlight(highlightDuration);
+        }
+        else
+        {
+            searchFailed.SetTimer(failureDuration);
         }
     }
     public void Delete()
@@ -645,6 +650,7 @@ public class RedBlackTree : MonoBehaviour
             Destroy(root.gameObject);
             root = null;
             activeNodes.Clear();
+            maxLevel = 0;
         }
     }
     public float LeftmostNode(Node n)
@@ -667,6 +673,6 @@ public class RedBlackTree : MonoBehaviour
     }
     public void AdjustDimensions()
     {
-        GetComponent<RectTransform>().sizeDelta = new Vector2(RightmostNode(root) - LeftmostNode(root), maxLevel * yOffset * 1.25f);
+        GetComponent<RectTransform>().sizeDelta = new Vector2(RightmostNode(root) - LeftmostNode(root), maxLevel * yOffset);
     }
 }
