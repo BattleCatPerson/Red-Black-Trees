@@ -47,14 +47,6 @@ public class RedBlackTree : MonoBehaviour
             Destroy(root.gameObject);
         }
     }
-    public void RotateRightRoot()
-    {
-        RightRotate(root);
-    }
-    public void RotateLeftRoot()
-    {
-        LeftRotate(root);
-    }
     public void CreateNode()
     {
         if (inputField.text != "")
