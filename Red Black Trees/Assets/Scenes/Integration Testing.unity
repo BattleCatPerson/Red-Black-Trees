@@ -2981,8 +2981,8 @@ MonoBehaviour:
     for it.
   - Add 1,2,3,..., 10. Traverse tree in order. Delete 1, 2, 3, 4, 5. Search for 10.
     Traverse tree in order once more. Add back 1, 2, 3, 4, 5. Search for 1.
-  - Add 41, 38, 31, 12, 19, 8. Traverse tree in order. Search for 38. Delte 38. Search
-    for 38 again (unsuccessfully). Traverse tree in order once more.
+  - Add 41, 38, 31, 12, 19, 8. Traverse tree in order. Search for 38. Delete 38.
+    Search for 38 again (unsuccessfully). Traverse tree in order once more.
   timeBetweenAction: 0.5
   beginButton: {fileID: 171311298}
   resetButton: {fileID: 1309063345}
