@@ -8,7 +8,7 @@ using UnityEngine.UI;
 public class InsertionTestCaseManager : MonoBehaviour
 {
     [Serializable]
-    public class InsertTestCase
+    public class InsertTestCase // this test case contains keys to insert
     {
         public List<int> keysToInsert;
         public string description;
@@ -31,11 +31,13 @@ public class InsertionTestCaseManager : MonoBehaviour
     }
     void Update()
     {
+        // speed is set based on a slider
         timeBetweenInsertions = Mathf.Lerp(0.5f, 10f, speedSlider.value);
         speedText.text = timeBetweenInsertions.ToString();
     }
     public void RunTestCase(int index)
     {
+        // begins preview of test case, called by button in scene
         if (!inserting)
         {
             selectedTestCase = testCases[index];
@@ -46,6 +48,7 @@ public class InsertionTestCaseManager : MonoBehaviour
     }
     public IEnumerator InsertKeys(List<int> keys)
     {
+        // inserts keys in test case with a delay between each
         foreach (int k in keys)
         {
             redBlackTree.CreateNodeKey(k);
@@ -55,6 +58,7 @@ public class InsertionTestCaseManager : MonoBehaviour
     }
     public void StartInsertion()
     {
+        // begins test case after preview
         if (!inserting)
         {
             StartCoroutine(InsertKeys(selectedTestCase.keysToInsert));
@@ -64,6 +68,7 @@ public class InsertionTestCaseManager : MonoBehaviour
     }
     public void Reset()
     {
+        // resets tree
         inserting = false;
         resetButton.SetActive(false);
         redBlackTree.ClearTree();

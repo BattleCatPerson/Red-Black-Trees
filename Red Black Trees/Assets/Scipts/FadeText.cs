@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class FadeText : MonoBehaviour
 {
+    // this script sets the opacity of the text based on a timer
     [SerializeField] TextMeshProUGUI text;
     [SerializeField] float timer;
     [SerializeField] float duration;

@@ -24,6 +24,7 @@ public class Node : MonoBehaviour
 
     public void Initialize(Node parent, Node left, Node right, TreeColor color, int key)
     {
+        // initializes node to values
         this.parent = parent;
         this.left = left;
         this.right = right;
@@ -35,6 +36,7 @@ public class Node : MonoBehaviour
     }
     private void Update()
     {
+        // sets image to active to highlight the node
         if (highlightTimer > 0)
         {
             highlightImage.color = new Color(highlightImage.color.r, highlightImage.color.g, highlightImage.color.b, Mathf.Lerp(0, 1, highlightTimer / highlightDuration));

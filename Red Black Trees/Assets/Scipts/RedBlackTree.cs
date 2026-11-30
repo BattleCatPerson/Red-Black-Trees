@@ -36,11 +36,13 @@ public class RedBlackTree : MonoBehaviour
 
     void Update()
     {
+        // deletes any inactive nodes
         if (nodeToDelete != null)
         {
             activeNodes.Remove(nodeToDelete);
             Destroy(nodeToDelete.gameObject);
         }
+        // if a leaf ever gets moved to the root, the tree is empty
         if (root != null && IsLeaf(root))
         {
             activeNodes.Clear();
@@ -49,6 +51,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public void CreateNode()
     {
+        // gets a number from the input field and creates a node for it if it is not in the tree
         if (inputField.text != "")
         {
             int key = int.Parse(inputField.text);
@@ -68,6 +71,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public void CreateNodeKey(int key)
     {
+        // does the same as CreateNode but with a parameter input
         if (IsLeaf(TreeSearch(root, key)))
         {
             Node instance = Instantiate(nodeInstance, transform);
@@ -83,6 +87,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public void ReadjustOffset()
     {
+        // positions each of the nodes in the scene based off its parent and level (height)
         foreach (Node node in activeNodes)
         {
             if (node != null)
@@ -110,6 +115,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public void SetLevels(Node n)
     {
+        // sets the levels of each node recursively
         if (n.parent != null)
         {
             n.level = n.parent.level + 1;
@@ -129,6 +135,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public void CreateLeaves(Node parent)
     {
+        // creates a left and right leaf for parent
         Node leftLeaf = Instantiate(leafInstance, transform);
         Node rightLeaf = Instantiate(leafInstance, transform);
         int newLevel = parent.level + 1;
@@ -136,6 +143,7 @@ public class RedBlackTree : MonoBehaviour
         {
             maxLevel = newLevel;
         }
+        // initializing leaf values
         leftLeaf.level = newLevel;
         rightLeaf.level = newLevel;
         leftLeaf.SetColor(TreeColor.Black);
@@ -146,11 +154,10 @@ public class RedBlackTree : MonoBehaviour
         parent.right = rightLeaf;
         activeNodes.Add(leftLeaf);
         activeNodes.Add(rightLeaf);
-        //Offset(leftLeaf.transform, true, true);
-        //Offset(rightLeaf.transform, false, true);
     }
     public void DeleteInactive()
     {
+        // deletes inactive nodes (not referenced by other nodes)
         List<Node> toDelete = new List<Node>();
         foreach (Node n in activeNodes)
         {
@@ -168,6 +175,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public void RBTreeInsert(Node z)
     {
+        // code is adapted from provided pseudocode
         Node y = RBLocateParent(z);
         z.SetParent(y);
 
@@ -181,14 +189,12 @@ public class RedBlackTree : MonoBehaviour
             activeNodes.Remove(y.left);
             Destroy(y.left.gameObject);
             y.left = z;
-            //Offset(z.transform, true, false);
         }
         else
         {
             activeNodes.Remove(y.right);
             Destroy(y.right.gameObject);
             y.right = z;
-            //Offset(z.transform, false, false);
         }
         CreateLeaves(z);
         z.SetColor(TreeColor.Red);
@@ -198,6 +204,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public Node RBLocateParent(Node z)
     {
+        // code is adapted from provided pseudocode
         Node y = null;
         Node x = root;
         int level = 0;
@@ -217,9 +224,10 @@ public class RedBlackTree : MonoBehaviour
         z.level = level;
         return y;
     }
-    public bool IsLeaf(Node node) => node == null || node.isLeaf;
+    public bool IsLeaf(Node node) => node == null || node.isLeaf; // is used to check if a node exists or if it is a leaf
     public Node Sibling(Node v)
     {
+        // adpated from provided pseudocode
         Node p = v.parent;
         if (p.left == v)
         {
@@ -232,6 +240,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public Node RBInsertFixupA(Node z)
     {
+        // adapted from provided pseudocode
         while (z != root && z.parent.color == TreeColor.Red)
         {
             Node y = Sibling(z.parent);
@@ -248,6 +257,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public Node RBInsertFixupB(Node z)
     {
+        // adapted from provided pseudocode
         Node x = z.parent;
         Node w = x.parent;
         if (z == x.right && x == w.left)
@@ -266,6 +276,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public Node RBInsertFixupC(Node z)
     {
+        // adapted from provided pseudocode
         Node x = z.parent;
         Node w = x.parent;
         if (z == x.left && x == w.left)
@@ -284,6 +295,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public void RBInsertFixup(Node z)
     {
+        // adapted from provided pseudocode
         z = RBInsertFixupA(z);
         if (z != root && z.parent.color == TreeColor.Red)
         {
@@ -294,6 +306,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public void RightRotate(Node x)
     {
+        // adapted from provided pseudocode (from Binary Search Trees)
         Node y = x.left;
         if (x.parent == null)
         {
@@ -306,10 +319,7 @@ public class RedBlackTree : MonoBehaviour
         }
 
         x.left = y.right;
-        //if (!IsLeaf(y.right))
-        //{
         y.right.SetParent(x);
-        //}
         y.SetParent(x.parent);
         if (x.parent == null)
         {
@@ -325,14 +335,12 @@ public class RedBlackTree : MonoBehaviour
         }
         y.right = x;
         x.SetParent(y);
-        //y.SetLevel();
-        //x.SetLevel();
-        //y.right.SetLevel();
         SetLevels(root);
         ReadjustOffset();
     }
     public void LeftRotate(Node x)
     {
+        // adapted from provided pseudocode (from Binary Search Trees)
         Node y = x.right;
         x.right = y.left;
         if (x.parent == null)
@@ -344,10 +352,7 @@ public class RedBlackTree : MonoBehaviour
         {
             y.transform.parent = x.transform.parent;
         }
-        //if (!IsLeaf(y.left))
-        //{
         y.left.SetParent(x);
-        //}
         y.parent = x.parent;
         if (x.parent == null)
         {
@@ -363,14 +368,12 @@ public class RedBlackTree : MonoBehaviour
         }
         y.left = x;
         x.SetParent(y);
-        //x.SetLevel();
-        //y.SetLevel();
-        //y.left.SetLevel();
         SetLevels(root);
         ReadjustOffset();
     }
     public void RBTransplant(Node u, Node v)
     {
+        // adapted from provided pseudocode
         v.transform.parent = u.transform.parent;
         if (u.parent == null)
         {
@@ -385,17 +388,12 @@ public class RedBlackTree : MonoBehaviour
             u.parent.right = v;
         }
         v.SetParent(u.parent);
-        //activeNodes.Remove(u);
-        //Destroy(u.gameObject);
         SetLevels(root);
         ReadjustOffset();
     }
-    //public void TestTransplant()
-    //{
-    //    RBTransplant(root.right, root.right.right);
-    //}
     public void RBDelete(Node z)
     {
+        // adapted from provided pseudocode
         Node y = z;
         Node x;
         TreeColor c = y.color;
@@ -430,7 +428,6 @@ public class RedBlackTree : MonoBehaviour
             z.left.transform.parent = z.transform.parent;
             z.left.SetParent(y);
             y.left = z.left;
-            //y.left.parent = y;
             y.SetColor(z.color);
         }
         if (c == TreeColor.Black)
@@ -444,6 +441,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public void RBDeleteFixUp(Node x)
     {
+        // adapted from provided pseudocode
         while (x != root && x.color == TreeColor.Black)
         {
             Node p = x.parent;
@@ -515,6 +513,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public Node TreeMin(Node x)
     {
+        // recursively searches for minimu value in tree for use in deletion
         while (!IsLeaf(x.left))
         {
             x = x.left;
@@ -523,6 +522,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public Node TreeSearch(Node x, int K)
     {
+        // adapated from provided pseudocode (Binary Search Trees)
         if (IsLeaf(x) || K == x.key)
         {
             return x;
@@ -538,6 +538,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public void Search()
     {
+        // takes key from input field and attempt a search
         if (inputField.text != "")
         {
             int key = int.Parse(searchInputField.text);
@@ -554,6 +555,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public void SearchKey(int key)
     {
+        // same as Search but with a paremeter instead
         Node n = TreeSearch(root, key);
         if (!IsLeaf(n))
         {
@@ -566,6 +568,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public void Delete()
     {
+        // attempts to delete key in input field
         if (inputField.text != "")
         {
             int key = int.Parse(deleteInputField.text);
@@ -582,6 +585,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public void DeleteKey(int key)
     {
+        // same as Delete but with a parameter
         Node n = TreeSearch(root, key);
         if (!IsLeaf(n))
         {
@@ -594,6 +598,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public List<Node> InOrderTraversal(Node n)
     {
+        // performs in order traversal recursively, returns sequence of nodes visited in a list
         List<Node> result = new List<Node>();
         // left, root, right
         if (!IsLeaf(n))
@@ -612,6 +617,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public void InOrder()
     {
+        // calls in order traversal upon button press
         if (!traversing)
         {
             List<Node> result = InOrderTraversal(root);
@@ -627,6 +633,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public IEnumerator Traverse(List<Node> nodes)
     {
+        // travels through each node in nodes and highlights them
         traversing = true;
         foreach (Node n in nodes)
         {
@@ -637,6 +644,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public void ClearTree()
     {
+        // clears tree
         if (root != null)
         {
             Destroy(root.gameObject);
@@ -647,6 +655,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public float LeftmostNode(Node n)
     {
+        // gets leftmost node
         float x = n.transform.position.x;
         if (n.left != null)
         {
@@ -656,6 +665,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public float RightmostNode(Node n)
     {
+        // gets rightmost node
         float x = n.transform.position.x;
         if (n.right != null)
         {
@@ -665,6 +675,7 @@ public class RedBlackTree : MonoBehaviour
     }
     public void AdjustDimensions()
     {
+        // takes position of leftmost and rightmost node to adjust the width of the object
         GetComponent<RectTransform>().sizeDelta = new Vector2(RightmostNode(root) - LeftmostNode(root), maxLevel * yOffset);
     }
 }

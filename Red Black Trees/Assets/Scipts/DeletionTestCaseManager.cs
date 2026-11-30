@@ -8,7 +8,7 @@ using UnityEngine.UI;
 public class DeletionTestCaseManager : MonoBehaviour
 {
     [Serializable]
-    public class DeletionTestCase
+    public class DeletionTestCase // this test case has an initial tree and the keys to remove
     {
         public List<int> treeKeys;
         public List<int> keysToRemove;
@@ -35,11 +35,13 @@ public class DeletionTestCaseManager : MonoBehaviour
 
     void Update()
     {
+        // speed set based off slider
         timeBetweenDeletion = Mathf.Lerp(0.5f, 10f, speedSlider.value);
         speedText.text = timeBetweenDeletion.ToString();
     }
     public void RunTest(int index)
     {
+        // begins preview of test case, called by button in scene
         if (!removing)
         {
             selectedTestCase = testCases[index];
@@ -55,6 +57,7 @@ public class DeletionTestCaseManager : MonoBehaviour
     }
     public void BeginDeletion()
     {
+        // starts test case after preview, called by button in scene
         if (!removing)
         {
             removing = true;
@@ -64,6 +67,7 @@ public class DeletionTestCaseManager : MonoBehaviour
     }
     public IEnumerator Delete()
     {
+        // deletes each key from the tree with a delay in between each deletion
         foreach (int key in selectedTestCase.keysToRemove)
         {
             redBlackTree.DeleteKey(key);
@@ -73,6 +77,7 @@ public class DeletionTestCaseManager : MonoBehaviour
     }
     public void ResetTree()
     {
+        // resets the tree
         removing = false;
         redBlackTree.ClearTree();
         resetButton.SetActive(false);

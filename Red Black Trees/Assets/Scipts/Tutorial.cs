@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class Tutorial : MonoBehaviour
 {
+    // this code controls the tutorial in the free play scene
     [SerializeField] TextMeshProUGUI text;
     [SerializeField] float timeBetweenCharacters;
     [SerializeField] string initialLine;
@@ -16,12 +17,14 @@ public class Tutorial : MonoBehaviour
     [SerializeField] GameObject showButton;
     void Start()
     {
+        // makes character say starting line
         StartCoroutine(PlayLine(initialLine));
         showButton.SetActive(false);
     }
 
     public IEnumerator PlayLine(string line)
     {
+        // adds characters to text box until the end of the string is reached
         animator.SetBool("Talking", true);
         text.text = "";
         int index = 0;
@@ -35,6 +38,7 @@ public class Tutorial : MonoBehaviour
     }
     public void PlayTutorial()
     {
+        // this method is called with a button in the scene and plays the next tutorial line
         StopAllCoroutines();
         if (tutorialIndex < tutorialLines.Count)
         {
@@ -50,6 +54,7 @@ public class Tutorial : MonoBehaviour
     }
     public void Hide()
     {
+        // hides the tutorial (called by a button in the scene)
         tutorialIndex = 0;
         text.text = initialLine;
         gameObject.SetActive(false);
@@ -58,6 +63,7 @@ public class Tutorial : MonoBehaviour
     }
     public void Show()
     {
+        // shows the tutorial (called by a button in the scene)
         gameObject.SetActive(true);
         showButton.SetActive(false);
         hideButton.SetActive(true);

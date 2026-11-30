@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class ClearButton : MonoBehaviour
 {
+    // this script plays a curtain falling animation in the free play scene
     [SerializeField] Animator animator;
     [SerializeField] bool clearing;
     [SerializeField] RedBlackTree tree;

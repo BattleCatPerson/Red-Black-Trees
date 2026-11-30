@@ -9,7 +9,7 @@ using UnityEngine.UI;
 public class SearchTestCaseManager : MonoBehaviour
 {
     [Serializable]
-    public class SearchTestCase
+    public class SearchTestCase // the test cases have a key to search and a key to insert/delete. the key is searched again if a key is inserted/deleted
     {
         public List<int> initialKeys;
         public int keySearchBefore;
@@ -37,6 +37,7 @@ public class SearchTestCaseManager : MonoBehaviour
 
     void Update()
     {
+        // speed is set based on a slider
         timeBetweenActions = Mathf.Lerp(0.5f, 10f, speedSlider.value);
         speedText.text = timeBetweenActions.ToString();
     }
@@ -44,6 +45,7 @@ public class SearchTestCaseManager : MonoBehaviour
     {
         if (!searching)
         {
+            // shows preview of test case
             selectedTestCase = testCases[index];
             redBlackTree.ClearTree();
             foreach (int key in selectedTestCase.initialKeys)
@@ -57,6 +59,7 @@ public class SearchTestCaseManager : MonoBehaviour
     }
     public IEnumerator SearchTest()
     {
+        // this takes the test case and runs through it with delays between
         redBlackTree.SearchKey(selectedTestCase.keySearchBefore);
         yield return new WaitForSeconds(timeBetweenActions);
         if (selectedTestCase.keyToDelete != -1)
@@ -77,6 +80,7 @@ public class SearchTestCaseManager : MonoBehaviour
     }
     public void StartSearch()
     {
+        // starts the test case
         if (!searching)
         {
             searching = true;
@@ -86,6 +90,7 @@ public class SearchTestCaseManager : MonoBehaviour
     }
     public void ResetTree()
     {
+        // resets the tree
         searching = false;
         redBlackTree.ClearTree();
         resetButton.SetActive(false);

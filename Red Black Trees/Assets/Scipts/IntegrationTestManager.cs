@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 public class IntegrationTestManager : MonoBehaviour
 {
-
+    // this script runs a test suite for integration
     [SerializeField] List<int> initialTree;
     [SerializeField] RedBlackTree redBlackTree;
     [SerializeField] bool working;
@@ -30,11 +30,13 @@ public class IntegrationTestManager : MonoBehaviour
 
     void Update()
     {
+        // adjusts the speed between actions with a slider
         timeBetweenAction = Mathf.Lerp(0.5f, 10f, speedSlider.value);
         speedText.text = timeBetweenAction.ToString();
     }
     public void RunTest(int index)
     {
+        // method is called by a button in the scene to show a preview of the test case
         if (!working)
         {
             redBlackTree.ClearTree();
@@ -46,6 +48,7 @@ public class IntegrationTestManager : MonoBehaviour
     }
     public void Begin()
     {
+        // method is called by a button in the scene to begin the test case after the preview
         if (!working)
         {
             working = true;
@@ -65,6 +68,7 @@ public class IntegrationTestManager : MonoBehaviour
             beginButton.SetActive(false);
         }
     }
+    // Test case 1: performs a sequence of tree operations with delays between
     public IEnumerator TestCase1()
     {
         List<int> keys = new List<int>() { 1, 2, 3, 4, 5 };
@@ -97,6 +101,7 @@ public class IntegrationTestManager : MonoBehaviour
         yield return new WaitForSeconds(timeBetweenAction);
         resetButton.SetActive(true);
     }
+    // Test case 2: performs a sequence of tree operations with delays between
     public IEnumerator TestCase2()
     {
         List<int> keys = new List<int>() { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
@@ -131,6 +136,7 @@ public class IntegrationTestManager : MonoBehaviour
         yield return new WaitForSeconds(timeBetweenAction);
         resetButton.SetActive(true);
     }
+    // Test case 3: performs a sequence of tree operations with delays between
     public IEnumerator TestCase3()
     {
         List<int> keys = new List<int>() { 41, 38, 31, 12, 19, 8};
@@ -159,6 +165,7 @@ public class IntegrationTestManager : MonoBehaviour
     }
     public void ResetTree()
     {
+        // this method is called by a button in the scene to reset the tree
         working = false;
         redBlackTree.ClearTree();
         resetButton.SetActive(false);

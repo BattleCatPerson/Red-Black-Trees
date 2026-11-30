@@ -9,7 +9,7 @@ using UnityEngine.UI;
 public class TraversalTestCaseManager : MonoBehaviour
 {
     [Serializable]
-    public class TraversalTestCase
+    public class TraversalTestCase // test case class for use in the Unity inspector
     {
         public List<int> initialKeys;
         public string description;
@@ -34,6 +34,7 @@ public class TraversalTestCaseManager : MonoBehaviour
     {
         if (!traversing)
         {
+            // creates preview for the selected test case
             selectedTestCase = testCases[index];
             redBlackTree.ClearTree();
             foreach (int key in selectedTestCase.initialKeys)
@@ -47,6 +48,7 @@ public class TraversalTestCaseManager : MonoBehaviour
     }
     public IEnumerator TraversalTest()
     {
+        // runs the in order traversal operation and enables the reset button after
         redBlackTree.InOrder();
         traversalResultText.SetActive(true);
         while (redBlackTree.Traversing)
@@ -59,6 +61,7 @@ public class TraversalTestCaseManager : MonoBehaviour
     {
         if (!traversing)
         {
+            // begins the traversal test case
             traversing = true;
             StartCoroutine(TraversalTest());
             beginTraverseButton.SetActive(false);
@@ -66,6 +69,7 @@ public class TraversalTestCaseManager : MonoBehaviour
     }
     public void ResetTree()
     {
+        // resets the tree
         traversing = false;
         redBlackTree.ClearTree();
         resetButton.SetActive(false);
