@@ -1588,7 +1588,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: 'Each Red Black Tree method also had individual methods to call them (for
-    example, De;ete and DeleteKey for RBDelete). These methods were used either in
+    example, Delete and DeleteKey for RBDelete). These methods were used either in
     the free play scene using input fields, or taking in a key parameter for testing.
     These methods allowed for every operation to be called externally through the
     object reference system Unity has, where you can assign an instance of a class
